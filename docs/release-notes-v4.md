@@ -114,6 +114,7 @@ The behavior didn't change; the docs described it wrongly.
 - With `--no-build`, the build target (or `--prerender-target`) still determines the published directory.
 - The default build target needs a `production` configuration.
 - Tokens: `GH_TOKEN`, `PERSONAL_TOKEN` and `GITHUB_TOKEN` are injected into repository URLs starting with `https://github.com/`. The placeholder `GH_TOKEN` in `--repo` is only replaced by the variable `GH_TOKEN`.
+- GitHub Actions: a deploy with the `GITHUB_TOKEN` (with write permission) updates the site, also in public repositories; a personal access token is only the fallback.
 - Unknown options in the deploy options of `angular.json` are ignored without an error.
 - The commit message gets CI details on Travis CI, CircleCI and GitHub Actions.
 - New sections: `--remote`, short flags of the standalone CLI, the `ngh` alias, git configuration (`includeIf`) of the temporary clone. The Ionic example is removed.

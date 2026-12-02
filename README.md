@@ -153,7 +153,7 @@ ng deploy --repo=https://github.com/<username>/<repositoryname>.git --name="Your
 > **ℹ️ Note for GitHub Actions**
 >
 > The `GITHUB_TOKEN` needs write access to the repository (`permissions: contents: write` in the workflow, or **Read and write permissions** in the repository settings under **Actions** → **General**).
-> GitHub's documentation says that commits pushed with the `GITHUB_TOKEN` don't trigger a GitHub Pages build. If your site isn't updated after a deploy, use a personal access token (`GH_TOKEN`) instead.
+> With that, the `GITHUB_TOKEN` is all you need: after the push, GitHub builds and publishes the site ("pages build and deployment" in the **Actions** tab), as it does for every push to the publishing branch. Only if your site isn't updated after a deploy, use a personal access token (`GH_TOKEN`) instead.
 
 ## 📦 Deployment Options <a name="options"></a>
 

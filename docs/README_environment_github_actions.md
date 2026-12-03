@@ -72,7 +72,7 @@ More info can be found here:
 
 6. Make sure to replace **`/the-repository-name/`**, **`Displayed Username`** and **`mail@example.org`** with correct values in above snippet.
 7. The step "Run tests" runs the `test` script of your `package.json` once (`--watch=false` works for the default test runners of the Angular CLI, Vitest and Karma; Karma also needs a headless browser, e.g. `--browsers=ChromeHeadless`). If you do not have tests you may remove the step.
-   After the deploy, GitHub builds and publishes the site ("pages build and deployment" in the **Actions** tab). Only if your site isn't updated, use a personal access token (`GH_TOKEN`) as a secret instead, see the [note in the README](https://github.com/angular-schule/angular-cli-ghpages#continuous-delivery).
+   After the deploy, GitHub builds and publishes the site ("pages build and deployment" in the **Actions** tab). The `GITHUB_TOKEN` only grants access to this repository. Only if your site isn't updated, or to deploy into another repository (`--repo`), use a personal access token (`GH_TOKEN`) as a secret instead, see the [note in the README](https://github.com/angular-schule/angular-cli-ghpages#continuous-delivery).
 8. You can also control when your workflows are triggered:
 
    - It can be helpful to not have your workflows run on every push to every branch in the repo.

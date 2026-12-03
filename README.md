@@ -153,7 +153,9 @@ ng deploy --repo=https://github.com/<username>/<repositoryname>.git --name="Your
 > **ℹ️ Note for GitHub Actions**
 >
 > The `GITHUB_TOKEN` needs write access to the repository (`permissions: contents: write` in the workflow, or **Read and write permissions** in the repository settings under **Actions** → **General**).
-> With that, the `GITHUB_TOKEN` is all you need: after the push, GitHub builds and publishes the site ("pages build and deployment" in the **Actions** tab), as it does for every push to the publishing branch. Only if your site isn't updated after a deploy, use a personal access token (`GH_TOKEN`) instead.
+> With that, the `GITHUB_TOKEN` is all you need to deploy into the repository that runs the workflow: after the push, GitHub builds and publishes the site ("pages build and deployment" in the **Actions** tab), as it does for every push to the publishing branch. Only if your site isn't updated after a deploy, use a personal access token (`GH_TOKEN`) instead.
+>
+> The `GITHUB_TOKEN` is limited to the repository that contains the workflow. To deploy into another repository (`--repo`, e.g. `<username>.github.io`), use a personal access token (`GH_TOKEN`) with write access to that repository; a fine-grained token can be limited to that one repository (permission **Contents: Read and write**).
 
 ## 📦 Deployment Options <a name="options"></a>
 
@@ -248,6 +250,7 @@ you can provide the repository URL in the `repo` option.
 > Set an environment variable with the name `GH_TOKEN`, `PERSONAL_TOKEN` or `GITHUB_TOKEN` (if several are set, in this order, the first one is used) and it will be automatically added to the URL, if the URL starts with `https://github.com/` (lower case, without a username).
 > The URL then becomes `https://x-access-token:<token>@github.com/...`.
 > URLs of other hosts (e.g. GitHub Enterprise) get no token: put the token into the URL yourself, e.g. with the placeholder below.
+> The `GITHUB_TOKEN` of GitHub Actions only grants access to the repository that runs the workflow; another repository needs a personal access token (`GH_TOKEN`), see [Continuous Delivery](#continuous-delivery).
 > Tokens are generally not supported for Git over SSH (starts with `git@github.com`).
 
 A URL with the placeholder `GH_TOKEN`, e.g. `--repo=https://GH_TOKEN@github.com/<username>/<repositoryname>.git`, gets the value of the environment variable `GH_TOKEN` in place of the placeholder (only `GH_TOKEN`, not `PERSONAL_TOKEN` or `GITHUB_TOKEN`), for any host.
